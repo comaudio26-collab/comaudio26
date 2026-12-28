@@ -295,7 +295,7 @@ figcaption {
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, 1fr);
     gap: 1.25rem;
 }
 

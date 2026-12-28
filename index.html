@@ -67,35 +67,85 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="date">Datum der Veranstaltung</label>
+                        <label for="name_v">Name der Veranstaltung *</label>
+                        <input type="text" id="name_v" name="name_v" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Datum der Veranstaltung *</label>
                         <input type="date" id="date" name="date">
                     </div>
                     <div class="form-group">
-                        <label for="location">Ort / Location (ca.)</label>
+                        <label for="location">Ort / Location (ca.) *</label>
                         <input type="text" id="location" name="location">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="info">Infos zum Event (Art, Gästeanzahl, Wünsche) *</label>
+                    <label for="info">Infos zum Event (Art, Gästeanzahl, Wünsche)</label>
                     <textarea id="info" name="info" required></textarea>
+                    <small class="form-helper">Bitte beschreiben Sie den Event-Typ, die erwartete Gästeanzahl und besondere Wünsche. Dies hilft bei der Technikplanung.</small>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="button">E-Mail-Programm öffnen</button>
-                    <button type="button" class="button button-secondary">E-Mail-Adresse kopieren</button>
+                    <button type="button" class="button" id="openEmailButton">Anfrage senden</button>
+                    <button type="button" class="button button-secondary" id="copyEmailButton">E-Mail-Adresse kopieren</button>
                 </div>
             </form>
         </section>
+
+
     </main>
 
     <footer class="footnote">
         <p>
             <a href="impressum.html">Impressum</a> ·
             <a href="datenschutz.html">Datenschutz</a> ·
-            <a href="https://github.com/comaudio26-collab/comaudio26" target="_blank">Quellcode</a> ·
-            <a href="mailto:techsupport@com-audio.de?subject=Fehler%20auf%20com-audio.de">Fehler melden</a>
-        </p>
-        <p>Gebaut von maxi436</p>
+            Gebaut von maxi436</p>
     </footer>
+    <script>
+        // 1. FIX: Make the Copy Address Button work
+        document.getElementById('copyEmailButton').addEventListener('click', function() {
+            const emailAddress = 'mail@com-audio.de';
+            navigator.clipboard.writeText(emailAddress)
+                .then(() => {
+                    this.textContent = 'Adresse kopiert!'; // Success feedback
+                    setTimeout(() => this.textContent = 'E-Mail-Adresse kopieren', 2000);
+                })
+                .catch(err => {
+                    console.error('Could not copy text: ', err);
+                    this.textContent = 'Kopieren fehlgeschlagen';
+                });
+        });
+
+        // 2. FIX: Automate the Email Opening (The main 'make it work' feature)
+        document.getElementById('openEmailButton').addEventListener('click', function() {
+            // 1. Gather all data from the form
+            const name = document.getElementById('name').value;
+            const name_v = document.getElementById('name_v').value;
+            const date = document.getElementById('date').value;
+            const location = document.getElementById('location').value;
+            const info = document.getElementById('info').value;
+
+            // 2. Define constants for the email
+            const recipient = 'mail@com-audio.de';
+            const subject = 'Anfrage an CoM Audio – ' + name;
+
+            // 3. Construct the detailed body using the input data
+            let body = `
+    Hallo,\n\n`;
+    body += `Ich würde Sie gerne am ${date} für mein Event ${name_v} buchen. Es findent ${location} statt.`;
+    body += `Details: ${info}\n\n`;
+    body += `Mit freundlichen Grüßen,\n${name}`;
+
+            // 4. URL Encoding: Crucial step! Data must be encoded for email transport.
+            const encodedSubject = encodeURIComponent(subject);
+            const encodedBody = encodeURIComponent(body.trim());
+
+            // 5. Construct the final mailto URI
+            const mailtoLink = `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`;
+
+            // 6. Open the mail client
+            window.location.href = mailtoLink;
+        });
+    </script>
 
 </body>
 </html>
