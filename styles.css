@@ -54,7 +54,6 @@ a:focus-visible {
     background-image: url("assets/hero.jpg");
     background-size: cover;
     background-position: center;
-    min-height: 100vh;
     min-height: 100svh;
     display: flex;
 }
@@ -296,7 +295,7 @@ figcaption {
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, 1fr);
     gap: 1.25rem;
 }
 
