@@ -1,6 +1,6 @@
 # CoM Audio – Veranstaltungstechnik
 
-Website für **CoM Audio** (Betreiber: Constantin Müller), entwickelt von **maxi436**.
+Website für [comaudio26-collab](https://github.com/comaudio26-collab) (Betreiber: Constantin Müller), entwickelt von [maxi436](https://github.com/maxi436).
 
 ## Lizenz & Urheberrecht
 
